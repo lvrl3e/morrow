@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — Morrow</title>
+<meta name="description" content="Morrow simulated trader dashboard: account balance, equity, P&amp;L, drawdown, challenge progress, positions and recent trades. Demo data only.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#351C3A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dash-body">
+<a href="#dash-main" class="skip-link">Skip to content</a>
+
+<header class="dash-header">
+  <div class="container">
+    <a href="index.html" class="logo" aria-label="Morrow home">
+      <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <path class="logo__mark-a" d="M18,78 L38,30 L54,56" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="logo__mark-b" d="M54,56 L82,20" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Morrow
+    </a>
+
+    <div class="dash-account-switch">
+      <span class="dot" aria-hidden="true"></span>
+      $50,000 Simulated &middot; Phase 2
+    </div>
+
+    <div class="dash-header-actions">
+      <a href="index.html" class="btn-ghost" style="color:var(--white-soft)">Back to site</a>
+      <div class="dash-avatar" title="Jordan M.">JM</div>
+    </div>
+  </div>
+</header>
+
+<main id="dash-main" class="dash-main">
+  <div class="container">
+
+    <div class="dash-intro">
+      <div>
+        <h1>Welcome back, Jordan</h1>
+        <p>$50,000 Simulated Funded Account &mdash; Phase 2 Evaluation</p>
+      </div>
+      <div class="dash-intro-tags">
+        <span class="tag">Day 9</span>
+        <span class="tag tag--muted">Active</span>
+      </div>
+    </div>
+
+    <!-- Top-level stats -->
+    <div class="stat-grid">
+      <div class="stat-card card">
+        <div class="stat-label">Account balance</div>
+        <span class="stat-value" data-counter data-target="52340.18" data-decimals="2" data-prefix="$">$0.00</span>
+      </div>
+      <div class="stat-card card">
+        <div class="stat-label">Equity</div>
+        <span class="stat-value" data-counter data-target="52118.42" data-decimals="2" data-prefix="$">$0.00</span>
+        <span class="delta is-down"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10L1 3h10z"/></svg>-0.42% floating</span>
+      </div>
+      <div class="stat-card card">
+        <div class="stat-label">Daily P&amp;L</div>
+        <span class="stat-value" data-counter data-target="412.60" data-decimals="2" data-prefix="+$">+$0.00</span>
+        <span class="delta is-up"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l5 7H1z"/></svg>+0.80% today</span>
+      </div>
+      <div class="stat-card card">
+        <div class="stat-label">Total P&amp;L</div>
+        <span class="stat-value" data-counter data-target="2340.18" data-decimals="2" data-prefix="+$">+$0.00</span>
+        <span class="delta is-up"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l5 7H1z"/></svg>+4.68% overall</span>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <!-- Left column -->
+      <div class="dash-col">
+
+        <div class="panel chart-panel card">
+          <div class="panel-head">
+            <div>
+              <h2>Equity curve</h2>
+              <div class="panel-sub">Simulated performance vs. starting balance</div>
+            </div>
+            <div class="chart-range">
+              <button type="button">7D</button>
+              <button type="button" class="is-active">30D</button>
+              <button type="button">90D</button>
+            </div>
+          </div>
+          <svg viewBox="0 0 600 220" preserveAspectRatio="none" aria-label="Equity curve over the last 30 days">
+            <line x1="0" y1="176" x2="600" y2="176" stroke="var(--border-hairline)" stroke-width="1.5" stroke-dasharray="4 5"/>
+            <polyline id="equityLine" points="0,190 40,182 80,188 120,165 160,172 200,150 240,158 280,132 320,140 360,110 400,118 440,95 480,102 520,78 560,86 600,60" fill="none" stroke="#351C3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="chart-legend">
+            <span><span class="dot" style="background:var(--plum-deep)"></span>Equity</span>
+            <span><span class="dot" style="background:var(--border-hairline)"></span>Starting balance ($50,000)</span>
+          </div>
+        </div>
+
+        <div class="panel card">
+          <div class="panel-head">
+            <h2>Current positions</h2>
+            <span class="panel-sub">3 open</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th scope="col">Symbol</th><th scope="col">Side</th><th scope="col">Size</th><th scope="col">Entry</th><th scope="col">Current</th><th scope="col">P&amp;L</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="symbol-cell">EUR/USD</td>
+                  <td><span class="side-pill long">Long</span></td>
+                  <td>1.50 lots</td>
+                  <td>1.0842</td>
+                  <td>1.0856</td>
+                  <td class="pnl-cell is-up">+$210.00</td>
+                </tr>
+                <tr>
+                  <td class="symbol-cell">XAU/USD</td>
+                  <td><span class="side-pill short">Short</span></td>
+                  <td>0.30 lots</td>
+                  <td>2,415.20</td>
+                  <td>2,409.80</td>
+                  <td class="pnl-cell is-up">+$162.00</td>
+                </tr>
+                <tr>
+                  <td class="symbol-cell">US100</td>
+                  <td><span class="side-pill long">Long</span></td>
+                  <td>2 contracts</td>
+                  <td>19,845.0</td>
+                  <td>19,802.0</td>
+                  <td class="pnl-cell is-down">&minus;$86.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel card">
+          <div class="panel-head">
+            <h2>Recent trades</h2>
+            <span class="panel-sub">Last 5 closed</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th scope="col">Date</th><th scope="col">Symbol</th><th scope="col">Side</th><th scope="col">Entry</th><th scope="col">Exit</th><th scope="col">P&amp;L</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Aug 20</td><td class="symbol-cell">GBP/USD</td><td><span class="side-pill long">Long</span></td><td>1.2710</td><td>1.2755</td><td class="pnl-cell is-up">+$225.00</td></tr>
+                <tr><td>Aug 19</td><td class="symbol-cell">XAU/USD</td><td><span class="side-pill short">Short</span></td><td>2,422.10</td><td>2,418.40</td><td class="pnl-cell is-up">+$148.00</td></tr>
+                <tr><td>Aug 19</td><td class="symbol-cell">US30</td><td><span class="side-pill long">Long</span></td><td>40,120</td><td>40,065</td><td class="pnl-cell is-down">&minus;$110.00</td></tr>
+                <tr><td>Aug 18</td><td class="symbol-cell">EUR/USD</td><td><span class="side-pill short">Short</span></td><td>1.0868</td><td>1.0849</td><td class="pnl-cell is-up">+$95.00</td></tr>
+                <tr><td>Aug 17</td><td class="symbol-cell">USD/JPY</td><td><span class="side-pill long">Long</span></td><td>147.22</td><td>147.05</td><td class="pnl-cell is-down">&minus;$68.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div class="dash-col">
+
+        <div class="panel card">
+          <div class="panel-head"><h2>Challenge progress</h2></div>
+
+          <div class="progress-item">
+            <div class="progress-top"><span class="label">Profit target</span><span class="val">4.68% / 8.00%</span></div>
+            <div class="meter"><div class="meter__fill" data-width="58"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-top"><span class="label">Trading days</span><span class="val">9 / 4 min</span></div>
+            <div class="meter"><div class="meter__fill meter__fill--plum" data-width="100"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-top"><span class="label">Daily loss used</span><span class="val">0.40% / 5.00%</span></div>
+            <div class="meter"><div class="meter__fill meter__fill--green" data-width="8"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-top"><span class="label">Max drawdown used</span><span class="val">1.20% / 10.00%</span></div>
+            <div class="meter"><div class="meter__fill meter__fill--green" data-width="12"></div></div>
+          </div>
+        </div>
+
+        <div class="panel card">
+          <div class="panel-head"><h2>Risk metrics</h2></div>
+          <div class="metric-list">
+            <div class="metric-item"><div class="label">Win rate</div><div class="value">61%</div></div>
+            <div class="metric-item"><div class="label">Profit factor</div><div class="value">1.8</div></div>
+            <div class="metric-item"><div class="label">Avg. win</div><div class="value">$184.20</div></div>
+            <div class="metric-item"><div class="label">Avg. loss</div><div class="value">&minus;$96.40</div></div>
+            <div class="metric-item"><div class="label">Risk / reward</div><div class="value">1.9</div></div>
+            <div class="metric-item"><div class="label">Max drawdown reached</div><div class="value">3.1%</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <p class="dash-footer-note">This dashboard displays simulated demonstration data for portfolio purposes only. It does not represent a real trading account, real market data, or real financial performance.</p>
+  </div>
+</main>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>

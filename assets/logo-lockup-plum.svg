@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 80" role="img" aria-labelledby="morrowLockupTitleDark">
+  <title id="morrowLockupTitleDark">Morrow — Trade Beyond Today (on deep plum)</title>
+  <rect width="340" height="80" fill="#351C3A"/>
+  <g transform="translate(4,10)">
+    <path d="M10.8,46.8 L22.8,18 L32.4,33.6" fill="none" stroke="#F4F0E8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32.4,33.6 L49.2,12" fill="none" stroke="#C47A5A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="76" y="52" font-family="Archivo, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="34" letter-spacing="0.5" fill="#F4F0E8">MORROW</text>
+</svg>

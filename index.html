@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morrow — Trade Beyond Today.</title>
+<meta name="description" content="Morrow is a simulated proprietary trading platform concept: structured evaluation challenges, transparent risk rules, and a professional trading dashboard. A design &amp; engineering portfolio project — not a real financial service.">
+<meta name="theme-color" content="#351C3A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="./index.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Morrow — Trade Beyond Today.">
+<meta property="og:description" content="A simulated proprietary trading platform concept — structured challenges, transparent rules, professional trading infrastructure. Portfolio/demo project.">
+<meta property="og:image" content="assets/og-image.svg">
+<meta property="og:site_name" content="Morrow">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Morrow — Trade Beyond Today.">
+<meta name="twitter:description" content="A simulated proprietary trading platform concept — structured challenges, transparent rules, professional trading infrastructure.">
+<meta name="twitter:image" content="assets/og-image.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<div class="demo-banner">
+  <strong>Demo project.</strong>&nbsp;Morrow is a fictional platform — all accounts, balances and results are simulated. No real funds or brokerage services are involved.
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <a href="#home" class="logo" aria-label="Morrow home">
+      <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <path class="logo__mark-a" d="M18,78 L38,30 L54,56" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="logo__mark-b" d="M54,56 L82,20" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Morrow
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#challenges">Challenges</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#trading-rules">Trading Rules</a>
+      <a href="#faq">FAQ</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="dashboard.html" class="btn-ghost">Login</a>
+      <a href="#challenges" class="btn btn-primary btn-sm">Start Challenge</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav id="mobileMenu" class="mobile-menu" aria-label="Mobile">
+  <a href="#home">Home</a>
+  <a href="#challenges">Challenges</a>
+  <a href="#how-it-works">How It Works</a>
+  <a href="#trading-rules">Trading Rules</a>
+  <a href="#faq">FAQ</a>
+  <a href="#about">About</a>
+  <a href="dashboard.html">Login</a>
+  <a href="#challenges" class="btn btn-primary btn-block" style="margin-top:var(--space-3)">Start Challenge</a>
+</nav>
+
+<main id="main">
+
+  <!-- ============================= HERO ============================= -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-copy reveal is-visible">
+        <span class="eyebrow">Simulated proprietary trading</span>
+        <h1>Trade Beyond<br>Today.</h1>
+        <p class="lede">Morrow gives disciplined traders access to structured, simulated funded-account challenges and professional-grade trading infrastructure — built for those trading for what comes next, not just today's close.</p>
+        <div class="hero-actions">
+          <a href="#challenges" class="btn btn-primary">Start Your Challenge</a>
+          <a href="#challenges" class="btn btn-secondary">Explore Accounts</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <span class="stat-value" data-counter data-target="200" data-prefix="$" data-suffix="K">$0K</span>
+            <div class="stat-label">Max simulated capital</div>
+          </div>
+          <div>
+            <span class="stat-value" data-counter data-target="90" data-suffix="+">0+</span>
+            <div class="stat-label">Tradable markets</div>
+          </div>
+          <div>
+            <span class="stat-value" data-counter data-target="14" data-suffix="-day">0-day</span>
+            <div class="stat-label">Payout cycle</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="hero-visual__grid" aria-hidden="true"></div>
+        <svg viewBox="0 0 400 340" preserveAspectRatio="none" aria-hidden="true">
+          <polyline class="path-line" points="20,300 70,262 112,282 152,196 192,222 232,148 272,172" />
+          <polyline class="path-line path-accent" points="272,172 312,96 356,64" />
+          <circle class="path-dot" cx="152" cy="196" r="4.5" style="animation-delay:1.4s"/>
+          <circle class="path-dot" cx="232" cy="148" r="4.5" style="animation-delay:1.9s"/>
+          <circle class="path-dot" cx="356" cy="64" r="5.5" style="animation-delay:2.6s" fill="#C47A5A"/>
+        </svg>
+        <div class="hero-visual__caption">
+          <div>
+            <div class="label">Simulated equity curve</div>
+            <div class="value">+18.4%</div>
+          </div>
+          <div style="text-align:right">
+            <div class="label">Period</div>
+            <div class="value">90 days</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= WHY MORROW ============================= -->
+  <section class="why" id="why">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Why Morrow</span>
+        <h2>Infrastructure first. Hype never.</h2>
+        <p>Morrow is built the way real trading desks operate — precise, transparent, and unhurried. Everything else follows from that.</p>
+      </div>
+
+      <div class="why-grid">
+        <article class="why-card card reveal">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.6"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
+          </div>
+          <h3>Precision Infrastructure</h3>
+          <p>Low-latency simulated execution and institutional-grade risk tooling, engineered rather than assembled.</p>
+        </article>
+
+        <article class="why-card card reveal">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9l3 3V20H6z"/><path d="M9.2 12.2l2 2 4-4.4"/></svg>
+          </div>
+          <h3>Transparent Rules</h3>
+          <p>No hidden clauses. Every drawdown limit, profit target and payout condition is published before you begin.</p>
+        </article>
+
+        <article class="why-card card reveal">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5L9 8l4 4.6 7-8.4"/></svg>
+          </div>
+          <h3>Built for the Long Run</h3>
+          <p>Morrow measures discipline across weeks, not single trades — consistency is rewarded over luck.</p>
+        </article>
+
+        <article class="why-card card reveal">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v9.5H10l-3.5 3.5V15.5H4z"/><path d="M8 9.8h8M8 12.4h5"/></svg>
+          </div>
+          <h3>Human-Scale Support</h3>
+          <p>A dedicated risk desk reviews accounts personally — not an algorithm silently flagging violations.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= CHALLENGES ============================= -->
+  <section class="challenges" id="challenges">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Challenges</span>
+        <h2>Choose your simulated capital.</h2>
+        <p>Every account tier follows the same transparent ruleset. Pick the size that matches your strategy and risk appetite.</p>
+      </div>
+
+      <div class="challenge-grid">
+        <article class="challenge-card card reveal">
+          <div class="challenge-card__top"><span class="challenge-card__size">$25K</span></div>
+          <p class="challenge-card__label">Simulated evaluation account</p>
+          <div class="challenge-card__specs">
+            <div class="spec-row"><span>Profit target</span><span>8%</span></div>
+            <div class="spec-row"><span>Max daily loss</span><span>5%</span></div>
+            <div class="spec-row"><span>Max drawdown</span><span>10%</span></div>
+            <div class="spec-row"><span>Min trading days</span><span>4</span></div>
+            <div class="spec-row"><span>Profit split</span><span>Up to 80%</span></div>
+          </div>
+          <div class="challenge-card__price">One-time evaluation fee<strong>$149</strong></div>
+          <a href="dashboard.html" class="btn btn-secondary btn-block">Select $25K</a>
+        </article>
+
+        <article class="challenge-card card reveal">
+          <div class="challenge-card__top"><span class="challenge-card__size">$50K</span></div>
+          <p class="challenge-card__label">Simulated evaluation account</p>
+          <div class="challenge-card__specs">
+            <div class="spec-row"><span>Profit target</span><span>8%</span></div>
+            <div class="spec-row"><span>Max daily loss</span><span>5%</span></div>
+            <div class="spec-row"><span>Max drawdown</span><span>10%</span></div>
+            <div class="spec-row"><span>Min trading days</span><span>4</span></div>
+            <div class="spec-row"><span>Profit split</span><span>Up to 85%</span></div>
+          </div>
+          <div class="challenge-card__price">One-time evaluation fee<strong>$249</strong></div>
+          <a href="dashboard.html" class="btn btn-secondary btn-block">Select $50K</a>
+        </article>
+
+        <article class="challenge-card card is-popular reveal">
+          <div class="challenge-card__top"><span class="challenge-card__size">$100K</span><span class="tag">Most selected</span></div>
+          <p class="challenge-card__label">Simulated evaluation account</p>
+          <div class="challenge-card__specs">
+            <div class="spec-row"><span>Profit target</span><span>8%</span></div>
+            <div class="spec-row"><span>Max daily loss</span><span>5%</span></div>
+            <div class="spec-row"><span>Max drawdown</span><span>10%</span></div>
+            <div class="spec-row"><span>Min trading days</span><span>4</span></div>
+            <div class="spec-row"><span>Profit split</span><span>Up to 90%</span></div>
+          </div>
+          <div class="challenge-card__price">One-time evaluation fee<strong>$399</strong></div>
+          <a href="dashboard.html" class="btn btn-primary btn-block">Select $100K</a>
+        </article>
+
+        <article class="challenge-card card reveal">
+          <div class="challenge-card__top"><span class="challenge-card__size">$200K</span></div>
+          <p class="challenge-card__label">Simulated evaluation account</p>
+          <div class="challenge-card__specs">
+            <div class="spec-row"><span>Profit target</span><span>8%</span></div>
+            <div class="spec-row"><span>Max daily loss</span><span>5%</span></div>
+            <div class="spec-row"><span>Max drawdown</span><span>10%</span></div>
+            <div class="spec-row"><span>Min trading days</span><span>4</span></div>
+            <div class="spec-row"><span>Profit split</span><span>Up to 90%</span></div>
+          </div>
+          <div class="challenge-card__price">One-time evaluation fee<strong>$699</strong></div>
+          <a href="dashboard.html" class="btn btn-secondary btn-block">Select $200K</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= HOW IT WORKS ============================= -->
+  <section class="how" id="how-it-works">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>From evaluation to simulated funding.</h2>
+        <p>A structured path with one purpose: proving discipline before scaling capital.</p>
+      </div>
+
+      <div class="how-grid">
+        <div class="how-step reveal">
+          <h3>Choose your account</h3>
+          <p>Select a simulated capital allocation from $25,000 to $200,000, matched to your strategy.</p>
+        </div>
+        <div class="how-step reveal">
+          <h3>Complete the evaluation</h3>
+          <p>Demonstrate consistent, risk-managed performance across a structured two-phase assessment.</p>
+        </div>
+        <div class="how-step reveal">
+          <h3>Get simulated funding</h3>
+          <p>Move to a funded simulation with real-time infrastructure and live market data.</p>
+        </div>
+        <div class="how-step reveal">
+          <h3>Trade &amp; earn your split</h3>
+          <p>Keep up to 90% of simulated profits, paid out on a recurring 14-day cycle.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= TRADING CONDITIONS ============================= -->
+  <section class="conditions" id="trading-rules">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Trading conditions</span>
+        <h2>Rules built for clarity, not friction.</h2>
+        <p>The same conditions apply across every account size — nothing changes once you're funded.</p>
+      </div>
+
+      <div class="conditions-grid reveal">
+        <div class="condition-cell">
+          <div class="label">Instruments</div>
+          <div class="value">90+ markets</div>
+          <div class="sub">FX, indices, commodities, select equities</div>
+        </div>
+        <div class="condition-cell">
+          <div class="label">Platforms</div>
+          <div class="value">MT5 · cTrader</div>
+          <div class="sub">Plus the Morrow Terminal</div>
+        </div>
+        <div class="condition-cell">
+          <div class="label">Leverage</div>
+          <div class="value">Up to 1:30</div>
+          <div class="sub">Risk-managed by instrument class</div>
+        </div>
+        <div class="condition-cell">
+          <div class="label">Execution</div>
+          <div class="value">Simulated market</div>
+          <div class="sub">No dealing desk intervention</div>
+        </div>
+        <div class="condition-cell">
+          <div class="label">Max daily loss</div>
+          <div class="value">5%</div>
+          <div class="sub">Measured from prior day's balance</div>
+        </div>
+        <div class="condition-cell">
+          <div class="label">Max overall drawdown</div>
+          <div class="value">10%</div>
+          <div class="sub">Static, from initial balance</div>
+        </div>
+        <div class="condition-cell">
+          <div class="label">Minimum trading days</div>
+          <div class="value">4 days</div>
+          <div class="sub">Per evaluation phase</div>
+        </div>
+        <div class="condition-cell">
+          <div class="label">Profit split</div>
+          <div class="value">Up to 90%</div>
+          <div class="sub">Scales with consistency</div>
+        </div>
+        <div class="condition-cell">
+          <div class="label">Payout cycle</div>
+          <div class="value">Every 14 days</div>
+          <div class="sub">From first simulated funding</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= DASHBOARD PREVIEW ============================= -->
+  <section class="preview" id="dashboard-preview">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Performance dashboard</span>
+        <h2>See your progress the way our traders do.</h2>
+        <p>Every account includes a live view of equity, risk usage and challenge progress — clear enough to check once a day.</p>
+      </div>
+
+      <div class="preview-frame reveal">
+        <div class="preview-chrome" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <span class="url">app.morrow.trade/dashboard</span>
+        </div>
+        <div class="preview-body">
+          <div class="preview-chart-card">
+            <div class="panel-head">
+              <h2 style="font-size:1.05rem">Equity curve</h2>
+              <span class="tag tag--muted">90 days</span>
+            </div>
+            <svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
+              <polyline points="0,150 40,140 80,145 120,110 160,120 200,80 240,95 280,55 320,64 360,30 400,38" fill="none" stroke="#351C3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="preview-mini-stats">
+              <div><span class="stat-value">$52,340</span><div class="stat-label">Balance</div></div>
+              <div><span class="stat-value" style="color:var(--green)">+4.68%</span><div class="stat-label">Total P&amp;L</div></div>
+              <div><span class="stat-value">1.2%</span><div class="stat-label">Drawdown used</div></div>
+            </div>
+          </div>
+          <div>
+            <div class="preview-side-card">
+              <div class="panel-head"><h2 style="font-size:1.05rem">Profit target</h2></div>
+              <div class="meter"><div class="meter__fill" style="width:58%"></div></div>
+              <p style="margin-top:10px;font-size:0.85rem;color:var(--text-muted)">4.68% of 8% target reached</p>
+            </div>
+            <div class="preview-side-card">
+              <div class="panel-head"><h2 style="font-size:1.05rem">Trading days</h2></div>
+              <div class="meter"><div class="meter__fill meter__fill--plum" style="width:100%"></div></div>
+              <p style="margin-top:10px;font-size:0.85rem;color:var(--text-muted)">9 of 4 minimum days met</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="preview-cta">
+        <a href="dashboard.html" class="btn btn-primary">View the Live Dashboard Demo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= TESTIMONIALS ============================= -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-head centered reveal">
+        <span class="eyebrow">Traders on Morrow</span>
+        <h2>Simulated results. Real feedback.</h2>
+      </div>
+      <div class="testimonial-grid">
+        <figure class="testimonial-card card reveal">
+          <blockquote>"Morrow's rules are the clearest I've seen. I always know exactly where I stand."</blockquote>
+          <cite><strong>R. Okafor</strong>Simulated funded trader</cite>
+        </figure>
+        <figure class="testimonial-card card reveal">
+          <blockquote>"The dashboard alone is worth it — I finally understand my own risk."</blockquote>
+          <cite><strong>L. Bergström</strong>Evaluation, Phase 2</cite>
+        </figure>
+        <figure class="testimonial-card card reveal">
+          <blockquote>"It feels like infrastructure built by people who've actually traded, not a marketing team."</blockquote>
+          <cite><strong>J. Alvares</strong>Simulated funded trader</cite>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= FAQ ============================= -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions, answered plainly.</h2>
+      </div>
+
+      <div class="faq-list reveal">
+        <div class="accordion-item is-open">
+          <button class="accordion-trigger" aria-expanded="true">Is Morrow a real brokerage, and is real money involved?<span class="plus" aria-hidden="true"></span></button>
+          <div class="accordion-panel"><div class="accordion-panel-inner"><p>No. Morrow is a fictional concept platform built as a design and engineering portfolio project. Every account, balance, trade and payout shown is simulated for demonstration purposes only — no real funds, brokerage services or financial products are involved.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">What is a "challenge"?<span class="plus" aria-hidden="true"></span></button>
+          <div class="accordion-panel"><div class="accordion-panel-inner"><p>In this concept, a challenge is a structured evaluation designed to assess trading discipline and risk management using simulated capital, across a defined profit target and risk ruleset.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">How would the profit split work?<span class="plus" aria-hidden="true"></span></button>
+          <div class="accordion-panel"><div class="accordion-panel-inner"><p>As illustrated, traders would keep up to 90% of profits generated on a simulated funded account, paid on a 14-day cycle — scaling with consistency over time.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">What platforms are shown as supported?<span class="plus" aria-hidden="true"></span></button>
+          <div class="accordion-panel"><div class="accordion-panel-inner"><p>The concept references MetaTrader 5, cTrader, and a conceptual "Morrow Terminal" — included for illustrative purposes only.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">What happens if a drawdown limit is breached?<span class="plus" aria-hidden="true"></span></button>
+          <div class="accordion-panel"><div class="accordion-panel-inner"><p>In the illustrated ruleset, the simulated account would be closed and reset in line with the published risk limits — presented here only to demonstrate the rule structure.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">Can I use my own strategy?<span class="plus" aria-hidden="true"></span></button>
+          <div class="accordion-panel"><div class="accordion-panel-inner"><p>Yes — the illustrated ruleset accommodates both discretionary and systematic strategies, subject to the published risk conditions.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">Is there a reset option?<span class="plus" aria-hidden="true"></span></button>
+          <div class="accordion-panel"><div class="accordion-panel-inner"><p>In this concept, a trader could reset an evaluation for a reduced fee rather than purchasing a new one — a common pattern in real evaluation-style platforms.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= ABOUT ============================= -->
+  <section class="about" id="about">
+    <div class="container reveal">
+      <span class="eyebrow" style="justify-content:center">About this project</span>
+      <p>Morrow is a concept trading platform imagined as the kind of firm that treats tomorrow as the only benchmark that matters — precise, unhurried, and built on infrastructure rather than hype. This entire site is a design and front-end engineering portfolio piece; Morrow is not a real company and does not offer real financial services, brokerage accounts, or funded capital.</p>
+    </div>
+  </section>
+
+  <!-- ============================= FINAL CTA ============================= -->
+  <section class="final-cta on-dark">
+    <div class="container reveal">
+      <h2>Trade Beyond Today.</h2>
+      <p>Start a simulated challenge and see what disciplined, transparent capital access looks like.</p>
+      <div class="final-cta__actions">
+        <a href="#challenges" class="btn btn-primary">Start Your Challenge</a>
+        <a href="dashboard.html" class="btn btn-secondary">View Dashboard Demo</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo on-dark" aria-label="Morrow home">
+          <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <path class="logo__mark-a" d="M18,78 L38,30 L54,56" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="logo__mark-b" d="M54,56 L82,20" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Morrow
+        </a>
+        <p>A simulated proprietary trading platform concept — professional infrastructure, transparent rules, built for tomorrow.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Morrow Journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h11l3 3v13H5z"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg></a>
+          <a href="#" aria-label="Morrow Community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c0-3 2.5-5 5-5s5 2 5 5M11 19c0-3 2.5-5 5-5s5 2 5 5"/></svg></a>
+          <a href="#" aria-label="Contact Morrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 6.5l8 6 8-6"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#challenges">Challenges</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#trading-rules">Trading Rules</a></li>
+          <li><a href="dashboard.html">Dashboard Demo</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="dashboard.html">Login</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#about">Disclaimer</a></li>
+          <li><a href="#about">Terms (demo)</a></li>
+          <li><a href="#about">Privacy (demo)</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Morrow. All rights reserved.</span>
+      <span class="footer-disclaimer">Portfolio/demo project. Morrow is fictional and does not provide real financial services, brokerage accounts, or funded trading capital. All data shown is simulated.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

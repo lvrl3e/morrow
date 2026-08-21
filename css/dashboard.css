@@ -1,0 +1,351 @@
+/* ==========================================================================
+   MORROW — Dashboard
+   ========================================================================== */
+
+.dash-body {
+  background: var(--bg-page);
+  min-height: 100vh;
+}
+
+/* --- Dashboard header --------------------------------------------------- */
+.dash-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--plum-deep);
+  color: var(--white-soft);
+}
+
+.dash-header .container {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.dash-header .logo { color: var(--white-soft); }
+.dash-header .logo__mark-a { stroke: var(--white-soft); }
+
+.dash-account-switch {
+  display: none;
+  align-items: center;
+  gap: var(--space-3);
+  background: rgba(244, 240, 232, 0.08);
+  border: 1px solid var(--border-hairline-dark);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+}
+
+.dash-account-switch .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+@media (min-width: 760px) {
+  .dash-account-switch { display: inline-flex; }
+}
+
+.dash-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.dash-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  color: var(--plum-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* --- Layout ---------------------------------------------------------------- */
+.dash-main {
+  padding-block: var(--space-6) var(--space-9);
+}
+
+.dash-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.dash-intro h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  color: var(--plum-deep);
+}
+
+.dash-intro p {
+  color: var(--text-muted);
+  margin-top: 4px;
+  font-size: 0.92rem;
+}
+
+.dash-intro-tags {
+  display: flex;
+  gap: var(--space-3);
+}
+
+/* --- Stat grid ---------------------------------------------------------------- */
+.stat-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+  margin-bottom: var(--space-5);
+}
+
+@media (min-width: 460px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 960px) {
+  .stat-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.stat-card {
+  padding: var(--space-5);
+  min-width: 0;
+}
+
+.stat-card .stat-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.stat-card .stat-value {
+  font-size: 1.7rem;
+  margin-top: var(--space-2);
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.stat-card .delta {
+  margin-top: var(--space-2);
+}
+
+/* --- Dashboard grid ------------------------------------------------------------ */
+.dash-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1080px) {
+  .dash-grid {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.dash-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.panel {
+  padding: var(--space-6);
+  min-width: 0;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+  gap: var(--space-3);
+}
+
+.panel-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--plum-deep);
+}
+
+.panel-head .panel-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* --- Equity chart panel ------------------------------------------------------------ */
+.chart-panel svg {
+  width: 100%;
+  height: 220px;
+}
+
+#equityLine {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: dash-draw 1.6s var(--ease-editorial) 0.2s forwards;
+}
+
+@keyframes dash-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #equityLine {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+.chart-legend {
+  display: flex;
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.chart-legend .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.chart-range {
+  display: flex;
+  gap: 4px;
+  background: rgba(53, 28, 58, 0.06);
+  padding: 3px;
+  border-radius: var(--radius-pill);
+}
+
+.chart-range button {
+  border: none;
+  background: transparent;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.chart-range button.is-active {
+  background: var(--plum-deep);
+  color: var(--white-soft);
+}
+
+/* --- Challenge progress panel ------------------------------------------------------ */
+.progress-item {
+  margin-bottom: var(--space-5);
+}
+
+.progress-item:last-child { margin-bottom: 0; }
+
+.progress-item .progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-2);
+  font-size: 0.88rem;
+}
+
+.progress-item .progress-top .label { color: var(--text-dark); font-weight: 600; }
+.progress-item .progress-top .val { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+/* --- Risk metrics ------------------------------------------------------------------- */
+.metric-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5);
+}
+
+.metric-item .label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.metric-item .value {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--plum-deep);
+  margin-top: 4px;
+}
+
+/* --- Tables (positions / trades) ----------------------------------------------------- */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+}
+
+.data-table {
+  min-width: 560px;
+  font-size: 0.88rem;
+}
+
+.data-table th {
+  text-align: left;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: var(--space-4) var(--space-5);
+  background: rgba(53, 28, 58, 0.04);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.data-table td {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: middle;
+}
+
+.data-table tr:last-child td { border-bottom: none; }
+
+.side-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.side-pill.long { background: rgba(63, 125, 90, 0.12); color: var(--green); }
+.side-pill.short { background: rgba(185, 74, 72, 0.12); color: var(--red); }
+
+.symbol-cell {
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.pnl-cell {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.pnl-cell.is-up { color: var(--green); }
+.pnl-cell.is-down { color: var(--red); }
+
+.dash-footer-note {
+  margin-top: var(--space-7);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  max-width: 68ch;
+  margin-inline: auto;
+}
