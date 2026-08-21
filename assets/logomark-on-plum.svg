@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="morrowMarkTitleDark">
-  <title id="morrowMarkTitleDark">Morrow symbol on deep plum</title>
-  <rect width="100" height="100" rx="22" fill="#351C3A"/>
-  <path d="M24,74 L42,34 L56,56" fill="none" stroke="#F4F0E8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M56,56 L80,26" fill="none" stroke="#C47A5A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <title id="morrowMarkTitleDark">Morrow symbol on deep navy</title>
+  <rect width="100" height="100" rx="22" fill="#141924"/>
+  <path d="M24,74 L42,34 L56,56" fill="none" stroke="#EDF0F4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56,56 L80,26" fill="none" stroke="#5C86A8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

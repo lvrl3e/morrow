@@ -12,8 +12,14 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--plum-deep);
-  color: var(--white-soft);
+  background: var(--ink);
+  color: var(--surface);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  transition: box-shadow var(--dur-med) var(--ease-editorial);
+}
+
+.dash-header.is-scrolled {
+  box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.35);
 }
 
 .dash-header .container {
@@ -24,14 +30,14 @@
   gap: var(--space-5);
 }
 
-.dash-header .logo { color: var(--white-soft); }
-.dash-header .logo__mark-a { stroke: var(--white-soft); }
+.dash-header .logo { color: var(--surface); }
+.dash-header .logo__mark-a { stroke: var(--surface); }
 
 .dash-account-switch {
   display: none;
   align-items: center;
   gap: var(--space-3);
-  background: rgba(244, 240, 232, 0.08);
+  background: rgba(237, 240, 244, 0.08);
   border: 1px solid var(--border-hairline-dark);
   padding: 8px 16px;
   border-radius: var(--radius-pill);
@@ -43,6 +49,16 @@
   height: 7px;
   border-radius: 50%;
   background: var(--green);
+  animation: dot-pulse 2s ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(63, 125, 90, 0.45); }
+  50% { box-shadow: 0 0 0 5px rgba(63, 125, 90, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-account-switch .dot { animation: none; }
 }
 
 @media (min-width: 760px) {
@@ -59,8 +75,8 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: var(--terracotta);
-  color: var(--plum-deep);
+  background: var(--accent);
+  color: var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -86,7 +102,7 @@
 .dash-intro h1 {
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 3vw, 2.1rem);
-  color: var(--plum-deep);
+  color: var(--ink);
 }
 
 .dash-intro p {
@@ -122,21 +138,28 @@
 }
 
 .stat-card .stat-label {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
 .stat-card .stat-value {
-  font-size: 1.7rem;
-  margin-top: var(--space-2);
+  font-size: 1.55rem;
+  margin-top: var(--space-1);
   display: block;
   overflow-wrap: anywhere;
 }
 
 .stat-card .delta {
-  margin-top: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.stat-card__spark {
+  display: block;
+  width: 100%;
+  height: 26px;
+  margin-top: var(--space-3);
 }
 
 /* --- Dashboard grid ------------------------------------------------------------ */
@@ -175,7 +198,7 @@
 .panel-head h2 {
   font-family: var(--font-display);
   font-size: 1.2rem;
-  color: var(--plum-deep);
+  color: var(--ink);
 }
 
 .panel-head .panel-sub {
@@ -225,7 +248,7 @@
 .chart-range {
   display: flex;
   gap: 4px;
-  background: rgba(53, 28, 58, 0.06);
+  background: rgba(20, 25, 36, 0.06);
   padding: 3px;
   border-radius: var(--radius-pill);
 }
@@ -241,8 +264,8 @@
 }
 
 .chart-range button.is-active {
-  background: var(--plum-deep);
-  color: var(--white-soft);
+  background: var(--ink);
+  color: var(--surface);
 }
 
 /* --- Challenge progress panel ------------------------------------------------------ */
@@ -261,7 +284,7 @@
 }
 
 .progress-item .progress-top .label { color: var(--text-dark); font-weight: 600; }
-.progress-item .progress-top .val { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.progress-item .progress-top .val { color: var(--text-muted); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
 /* --- Risk metrics ------------------------------------------------------------------- */
 .metric-list {
@@ -278,9 +301,10 @@
 }
 
 .metric-item .value {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  color: var(--plum-deep);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--ink);
   margin-top: 4px;
 }
 
@@ -293,34 +317,41 @@
 
 .data-table {
   min-width: 560px;
-  font-size: 0.88rem;
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
 }
 
 .data-table th {
   text-align: left;
-  font-size: 0.72rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-muted);
-  padding: var(--space-4) var(--space-5);
-  background: rgba(53, 28, 58, 0.04);
+  padding: var(--space-3) var(--space-4);
+  background: rgba(20, 25, 36, 0.04);
   border-bottom: 1px solid var(--border-hairline);
 }
 
 .data-table td {
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-3) var(--space-4);
   border-bottom: 1px solid var(--border-hairline);
   vertical-align: middle;
 }
 
 .data-table tr:last-child td { border-bottom: none; }
 
+.data-table tbody tr:nth-child(even) {
+  background: rgba(20, 25, 36, 0.025);
+}
+
 .side-pill {
   display: inline-flex;
   align-items: center;
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.03em;
 }
@@ -329,13 +360,13 @@
 .side-pill.short { background: rgba(185, 74, 72, 0.12); color: var(--red); }
 
 .symbol-cell {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-dark);
 }
 
 .pnl-cell {
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .pnl-cell.is-up { color: var(--green); }

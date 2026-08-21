@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="morrowMarkTitle">
   <title id="morrowMarkTitle">Morrow symbol — an ascending forward path</title>
-  <path d="M18,78 L38,30 L54,56" fill="none" stroke="#351C3A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M54,56 L82,20" fill="none" stroke="#C47A5A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18,78 L38,30 L54,56" fill="none" stroke="#141924" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M54,56 L82,20" fill="none" stroke="#5C86A8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

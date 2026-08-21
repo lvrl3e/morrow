@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Morrow — Trade Beyond Today.</title>
 <meta name="description" content="Morrow is a simulated proprietary trading platform concept: structured evaluation challenges, transparent risk rules, and a professional trading dashboard. A design &amp; engineering portfolio project — not a real financial service.">
-<meta name="theme-color" content="#351C3A">
+<meta name="theme-color" content="#141924">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="./index.html">
 
@@ -24,14 +24,24 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/components.css">
-<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/tokens.css?v=3">
+<link rel="stylesheet" href="css/base.css?v=3">
+<link rel="stylesheet" href="css/components.css?v=3">
+<link rel="stylesheet" href="css/landing.css?v=3">
 </head>
 <body>
+<noscript><style>.load-screen{display:none!important}</style></noscript>
+<div id="loadScreen" class="load-screen" role="status" aria-live="polite">
+  <svg class="load-screen__mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+    <path class="load-screen__mark-a" d="M18,78 L38,30 L54,56" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="load-screen__mark-b" d="M54,56 L82,20" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="load-screen__word">Morrow</div>
+  <div class="load-screen__bar"><div class="load-screen__bar-fill"></div></div>
+  <span class="sr-only">Loading Morrow</span>
+</div>
 <a href="#main" class="skip-link">Skip to content</a>
 
 <div class="demo-banner">
@@ -108,14 +118,17 @@
       </div>
 
       <div class="hero-visual reveal">
+       <div class="hero-visual__inner">
         <div class="hero-visual__grid" aria-hidden="true"></div>
         <svg viewBox="0 0 400 340" preserveAspectRatio="none" aria-hidden="true">
           <polyline class="path-line" points="20,300 70,262 112,282 152,196 192,222 232,148 272,172" />
           <polyline class="path-line path-accent" points="272,172 312,96 356,64" />
           <circle class="path-dot" cx="152" cy="196" r="4.5" style="animation-delay:1.4s"/>
           <circle class="path-dot" cx="232" cy="148" r="4.5" style="animation-delay:1.9s"/>
-          <circle class="path-dot" cx="356" cy="64" r="5.5" style="animation-delay:2.6s" fill="#C47A5A"/>
+          <circle class="path-dot" cx="356" cy="64" r="5.5" style="animation-delay:2.6s" fill="#5C86A8"/>
+          <circle class="path-ping" cx="356" cy="64" r="5.5"/>
         </svg>
+       </div>
         <div class="hero-visual__caption">
           <div>
             <div class="label">Simulated equity curve</div>
@@ -354,7 +367,7 @@
               <span class="tag tag--muted">90 days</span>
             </div>
             <svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
-              <polyline points="0,150 40,140 80,145 120,110 160,120 200,80 240,95 280,55 320,64 360,30 400,38" fill="none" stroke="#351C3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="0,150 40,140 80,145 120,110 160,120 200,80 240,95 280,55 320,64 360,30 400,38" fill="none" stroke="#141924" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             <div class="preview-mini-stats">
               <div><span class="stat-value">$52,340</span><div class="stat-label">Balance</div></div>
@@ -370,7 +383,7 @@
             </div>
             <div class="preview-side-card">
               <div class="panel-head"><h2 style="font-size:1.05rem">Trading days</h2></div>
-              <div class="meter"><div class="meter__fill meter__fill--plum" style="width:100%"></div></div>
+              <div class="meter"><div class="meter__fill meter__fill--ink" style="width:100%"></div></div>
               <p style="margin-top:10px;font-size:0.85rem;color:var(--text-muted)">9 of 4 minimum days met</p>
             </div>
           </div>
@@ -457,6 +470,7 @@
 
   <!-- ============================= FINAL CTA ============================= -->
   <section class="final-cta on-dark">
+    <div class="final-cta__pattern" aria-hidden="true"></div>
     <div class="container reveal">
       <h2>Trade Beyond Today.</h2>
       <p>Start a simulated challenge and see what disciplined, transparent capital access looks like.</p>
@@ -524,6 +538,6 @@
   </div>
 </footer>
 
-<script src="js/main.js"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>

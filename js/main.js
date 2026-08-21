@@ -3,6 +3,31 @@
 
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---- Loading screen ------------------------------------------------------ */
+  (function () {
+    var loadScreen = document.getElementById('loadScreen');
+    if (!loadScreen) return;
+
+    var minVisible = prefersReducedMotion ? 0 : 650;
+    var shownAt = Date.now();
+
+    function dismiss() {
+      var wait = Math.max(minVisible - (Date.now() - shownAt), 0);
+      setTimeout(function () {
+        loadScreen.classList.add('is-hidden');
+        loadScreen.setAttribute('aria-hidden', 'true');
+        setTimeout(function () { loadScreen.remove(); }, 550);
+      }, wait);
+    }
+
+    if (document.readyState === 'complete') {
+      dismiss();
+    } else {
+      window.addEventListener('load', dismiss);
+      setTimeout(dismiss, 3000);
+    }
+  })();
+
   /* ---- Mobile nav toggle ------------------------------------------------ */
   var navToggle = document.getElementById('navToggle');
   var mobileMenu = document.getElementById('mobileMenu');
@@ -19,6 +44,17 @@
         navToggle.setAttribute('aria-expanded', 'false');
       });
     });
+  }
+
+  /* ---- Sticky header scroll shadow ----------------------------------------- */
+  var siteHeader = document.querySelector('.site-header');
+
+  if (siteHeader) {
+    var updateHeaderShadow = function () {
+      siteHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+    updateHeaderShadow();
+    window.addEventListener('scroll', updateHeaderShadow, { passive: true });
   }
 
   /* ---- Scroll reveal ------------------------------------------------------ */

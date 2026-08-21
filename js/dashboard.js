@@ -3,6 +3,31 @@
 
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---- Loading screen ------------------------------------------------------ */
+  (function () {
+    var loadScreen = document.getElementById('loadScreen');
+    if (!loadScreen) return;
+
+    var minVisible = prefersReducedMotion ? 0 : 650;
+    var shownAt = Date.now();
+
+    function dismiss() {
+      var wait = Math.max(minVisible - (Date.now() - shownAt), 0);
+      setTimeout(function () {
+        loadScreen.classList.add('is-hidden');
+        loadScreen.setAttribute('aria-hidden', 'true');
+        setTimeout(function () { loadScreen.remove(); }, 550);
+      }, wait);
+    }
+
+    if (document.readyState === 'complete') {
+      dismiss();
+    } else {
+      window.addEventListener('load', dismiss);
+      setTimeout(dismiss, 3000);
+    }
+  })();
+
   function formatNumber(value, decimals) {
     return value.toLocaleString('en-US', {
       minimumFractionDigits: decimals,
@@ -54,4 +79,15 @@
       });
     });
   });
+
+  /* ---- Sticky header scroll shadow ----------------------------------------- */
+  var dashHeader = document.querySelector('.dash-header');
+
+  if (dashHeader) {
+    var updateHeaderShadow = function () {
+      dashHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+    updateHeaderShadow();
+    window.addEventListener('scroll', updateHeaderShadow, { passive: true });
+  }
 })();

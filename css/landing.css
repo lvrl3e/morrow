@@ -2,10 +2,31 @@
    MORROW — Landing Page
    ========================================================================== */
 
+/* --- Staggered grid reveals -------------------------------------------------- */
+.why-grid .reveal:nth-child(2),
+.challenge-grid .reveal:nth-child(2),
+.how-grid .reveal:nth-child(2),
+.testimonial-grid .reveal:nth-child(2) {
+  transition-delay: 90ms;
+}
+
+.why-grid .reveal:nth-child(3),
+.challenge-grid .reveal:nth-child(3),
+.how-grid .reveal:nth-child(3),
+.testimonial-grid .reveal:nth-child(3) {
+  transition-delay: 180ms;
+}
+
+.why-grid .reveal:nth-child(4),
+.challenge-grid .reveal:nth-child(4),
+.how-grid .reveal:nth-child(4) {
+  transition-delay: 270ms;
+}
+
 /* --- Demo banner ----------------------------------------------------------- */
 .demo-banner {
-  background: var(--plum-deep);
-  color: rgba(244, 240, 232, 0.88);
+  background: var(--ink);
+  color: rgba(237, 240, 244, 0.88);
   font-size: 0.8rem;
   text-align: center;
   padding: 9px var(--space-5);
@@ -13,7 +34,7 @@
 }
 
 .demo-banner strong {
-  color: var(--terracotta);
+  color: var(--accent);
 }
 
 /* --- Hero -------------------------------------------------------------- */
@@ -37,11 +58,11 @@
 .hero-copy h1 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(2.6rem, 6vw, 4.6rem);
-  line-height: 1.03;
+  font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+  line-height: 1.05;
   letter-spacing: -0.015em;
-  color: var(--plum-deep);
-  margin-top: var(--space-4);
+  color: var(--ink);
+  margin-top: var(--space-3);
 }
 
 .hero-copy .eyebrow {
@@ -49,8 +70,8 @@
 }
 
 .hero-copy p.lede {
-  margin-top: var(--space-5);
-  font-size: 1.15rem;
+  margin-top: var(--space-4);
+  font-size: 1.02rem;
   color: var(--text-muted);
   max-width: 52ch;
 }
@@ -95,18 +116,25 @@
   position: relative;
   aspect-ratio: 4 / 3.4;
   border-radius: var(--radius-lg);
-  background: var(--plum-deep);
+  background: var(--ink);
   overflow: hidden;
   box-shadow: var(--shadow-lift);
 }
 
-.hero-visual__grid {
+.hero-visual__inner {
   position: absolute;
   inset: 0;
+  animation: visual-float 7s ease-in-out infinite;
+}
+
+.hero-visual__grid {
+  position: absolute;
+  inset: -40px;
   background-image:
-    linear-gradient(rgba(244, 240, 232, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(244, 240, 232, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(237, 240, 244, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(237, 240, 244, 0.06) 1px, transparent 1px);
   background-size: 40px 40px;
+  animation: grid-drift 16s linear infinite;
 }
 
 .hero-visual svg {
@@ -116,9 +144,34 @@
   height: 100%;
 }
 
+@keyframes visual-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes grid-drift {
+  from { background-position: 0 0; }
+  to { background-position: 40px 40px; }
+}
+
+.hero-visual .path-ping {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ping-ring 2.6s ease-out 3.1s infinite;
+}
+
+@keyframes ping-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
 .hero-visual .path-line {
   fill: none;
-  stroke: var(--white-soft);
+  stroke: var(--surface);
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -128,11 +181,11 @@
 }
 
 .hero-visual .path-accent {
-  stroke: var(--terracotta);
+  stroke: var(--accent);
 }
 
 .hero-visual .path-dot {
-  fill: var(--white-soft);
+  fill: var(--surface);
   opacity: 0;
   animation: dot-in 0.5s ease-out forwards;
 }
@@ -153,25 +206,29 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  color: var(--white-soft);
+  color: var(--surface);
 }
 
 .hero-visual__caption .label {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(244, 240, 232, 0.55);
+  color: rgba(237, 240, 244, 0.55);
 }
 
 .hero-visual__caption .value {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.3rem;
   margin-top: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-visual .path-line { animation: none; stroke-dashoffset: 0; }
   .hero-visual .path-dot { animation: none; opacity: 1; }
+  .hero-visual .path-ping { animation: none; opacity: 0; }
+  .hero-visual__inner { animation: none; }
+  .hero-visual__grid { animation: none; }
 }
 
 /* --- Why Morrow ------------------------------------------------------------ */
@@ -201,7 +258,7 @@
   width: 46px;
   height: 46px;
   border-radius: var(--radius-md);
-  background: rgba(53, 28, 58, 0.06);
+  background: rgba(20, 25, 36, 0.06);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -211,13 +268,13 @@
 .why-card .icon-badge svg {
   width: 22px;
   height: 22px;
-  stroke: var(--plum-deep);
+  stroke: var(--ink);
 }
 
 .why-card h3 {
   font-family: var(--font-display);
   font-size: 1.2rem;
-  color: var(--plum-deep);
+  color: var(--ink);
   margin-bottom: var(--space-2);
 }
 
@@ -229,7 +286,7 @@
 /* --- Challenges / accounts -------------------------------------------------- */
 .challenges {
   padding-block: var(--space-9);
-  background: var(--white-soft);
+  background: var(--surface);
   border-top: 1px solid var(--border-hairline);
   border-bottom: 1px solid var(--border-hairline);
 }
@@ -256,8 +313,8 @@
 }
 
 .challenge-card.is-popular {
-  border-color: var(--terracotta);
-  background: var(--white-soft);
+  border-color: var(--accent);
+  background: var(--surface);
 }
 
 .challenge-card__top {
@@ -269,9 +326,11 @@
 }
 
 .challenge-card__size {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  color: var(--plum-deep);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .challenge-card__label {
@@ -297,7 +356,7 @@
 }
 
 .spec-row span:first-child { color: var(--text-muted); }
-.spec-row span:last-child { font-weight: 700; color: var(--text-dark); }
+.spec-row span:last-child { font-family: var(--font-mono); font-weight: 600; color: var(--text-dark); }
 
 .challenge-card__price {
   font-size: 0.85rem;
@@ -306,9 +365,10 @@
 }
 
 .challenge-card__price strong {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  color: var(--plum-deep);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--ink);
   display: block;
 }
 
@@ -343,7 +403,7 @@
   content: counter(step, decimal-leading-zero);
   font-family: var(--font-display);
   font-size: 0.95rem;
-  color: var(--terracotta);
+  color: var(--accent);
   letter-spacing: 0.05em;
   display: block;
   margin-bottom: var(--space-3);
@@ -352,7 +412,7 @@
 .how-step h3 {
   font-family: var(--font-display);
   font-size: 1.25rem;
-  color: var(--plum-deep);
+  color: var(--ink);
   margin-bottom: var(--space-2);
 }
 
@@ -364,13 +424,13 @@
 /* --- Trading conditions ------------------------------------------------------- */
 .conditions {
   padding-block: var(--space-9);
-  background: var(--plum-deep);
-  color: var(--white-soft);
+  background: var(--ink);
+  color: var(--surface);
 }
 
-.conditions .section-head h2 { color: var(--white-soft); }
-.conditions .section-head p { color: rgba(244, 240, 232, 0.66); }
-.conditions .eyebrow { color: var(--terracotta); }
+.conditions .section-head h2 { color: var(--surface); }
+.conditions .section-head p { color: rgba(237, 240, 244, 0.66); }
+.conditions .eyebrow { color: var(--accent); }
 
 .conditions-grid {
   display: grid;
@@ -391,7 +451,7 @@
 }
 
 .condition-cell {
-  background: #3d2143;
+  background: #1d2432;
   padding: var(--space-6);
 }
 
@@ -399,19 +459,20 @@
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(244, 240, 232, 0.5);
+  color: rgba(237, 240, 244, 0.5);
   margin-bottom: var(--space-3);
 }
 
 .condition-cell .value {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.15rem;
 }
 
 .condition-cell .sub {
   margin-top: var(--space-2);
   font-size: 0.85rem;
-  color: rgba(244, 240, 232, 0.55);
+  color: rgba(237, 240, 244, 0.55);
 }
 
 /* --- Dashboard preview ---------------------------------------------------------- */
@@ -422,7 +483,7 @@
 .preview-frame {
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-hairline);
-  background: var(--white-soft);
+  background: var(--surface);
   box-shadow: var(--shadow-lift);
   overflow: hidden;
 }
@@ -492,7 +553,7 @@
 /* --- Testimonials ------------------------------------------------------------------ */
 .testimonials {
   padding-block: var(--space-9);
-  background: var(--white-soft);
+  background: var(--surface);
   border-top: 1px solid var(--border-hairline);
   border-bottom: 1px solid var(--border-hairline);
 }
@@ -515,7 +576,7 @@
 .testimonial-card blockquote {
   font-family: var(--font-display);
   font-size: 1.15rem;
-  color: var(--plum-deep);
+  color: var(--ink);
   line-height: 1.4;
 }
 
@@ -545,7 +606,7 @@
 /* --- About ------------------------------------------------------------------------------ */
 .about {
   padding-block: var(--space-8);
-  background: var(--white-soft);
+  background: var(--surface);
   border-top: 1px solid var(--border-hairline);
 }
 
@@ -563,8 +624,8 @@
 /* --- Final CTA ------------------------------------------------------------------------------ */
 .final-cta {
   padding-block: var(--space-9);
-  background: var(--plum-deep);
-  color: var(--white-soft);
+  background: var(--ink);
+  color: var(--surface);
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -578,14 +639,14 @@
 .final-cta h2 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
   letter-spacing: -0.01em;
 }
 
 .final-cta p {
-  margin: var(--space-4) auto var(--space-7);
+  margin: var(--space-3) auto var(--space-6);
   max-width: 48ch;
-  color: rgba(244, 240, 232, 0.68);
+  color: rgba(237, 240, 244, 0.68);
 }
 
 .final-cta__actions {
@@ -597,6 +658,18 @@
 
 .final-cta__pattern {
   position: absolute;
-  inset: 0;
+  inset: -2px;
   opacity: 0.5;
+  background-image: repeating-linear-gradient(120deg, rgba(237, 240, 244, 0.05) 0 2px, transparent 2px 64px);
+  animation: pattern-drift 16s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes pattern-drift {
+  from { background-position: 0 0; }
+  to { background-position: 320px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .final-cta__pattern { animation: none; }
 }

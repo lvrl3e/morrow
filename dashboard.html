@@ -6,19 +6,29 @@
 <title>Dashboard — Morrow</title>
 <meta name="description" content="Morrow simulated trader dashboard: account balance, equity, P&amp;L, drawdown, challenge progress, positions and recent trades. Demo data only.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#351C3A">
+<meta name="theme-color" content="#141924">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/components.css">
-<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/tokens.css?v=3">
+<link rel="stylesheet" href="css/base.css?v=3">
+<link rel="stylesheet" href="css/components.css?v=3">
+<link rel="stylesheet" href="css/dashboard.css?v=3">
 </head>
 <body class="dash-body">
+<noscript><style>.load-screen{display:none!important}</style></noscript>
+<div id="loadScreen" class="load-screen" role="status" aria-live="polite">
+  <svg class="load-screen__mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+    <path class="load-screen__mark-a" d="M18,78 L38,30 L54,56" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="load-screen__mark-b" d="M54,56 L82,20" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="load-screen__word">Morrow</div>
+  <div class="load-screen__bar"><div class="load-screen__bar-fill"></div></div>
+  <span class="sr-only">Loading Morrow</span>
+</div>
 <a href="#dash-main" class="skip-link">Skip to content</a>
 
 <header class="dash-header">
@@ -37,7 +47,7 @@
     </div>
 
     <div class="dash-header-actions">
-      <a href="index.html" class="btn-ghost" style="color:var(--white-soft)">Back to site</a>
+      <a href="index.html" class="btn-ghost" style="color:var(--surface)">Back to site</a>
       <div class="dash-avatar" title="Jordan M.">JM</div>
     </div>
   </div>
@@ -62,21 +72,25 @@
       <div class="stat-card card">
         <div class="stat-label">Account balance</div>
         <span class="stat-value" data-counter data-target="52340.18" data-decimals="2" data-prefix="$">$0.00</span>
+        <svg class="stat-card__spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,22 15,20 30,21 45,15 60,17 75,10 100,6" fill="none" stroke="var(--accent)" stroke-width="2"/></svg>
       </div>
       <div class="stat-card card">
         <div class="stat-label">Equity</div>
         <span class="stat-value" data-counter data-target="52118.42" data-decimals="2" data-prefix="$">$0.00</span>
         <span class="delta is-down"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10L1 3h10z"/></svg>-0.42% floating</span>
+        <svg class="stat-card__spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,10 15,8 30,12 45,9 60,14 75,16 100,18" fill="none" stroke="var(--red)" stroke-width="2"/></svg>
       </div>
       <div class="stat-card card">
         <div class="stat-label">Daily P&amp;L</div>
         <span class="stat-value" data-counter data-target="412.60" data-decimals="2" data-prefix="+$">+$0.00</span>
         <span class="delta is-up"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l5 7H1z"/></svg>+0.80% today</span>
+        <svg class="stat-card__spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,20 20,18 40,15 60,12 80,8 100,5" fill="none" stroke="var(--green)" stroke-width="2"/></svg>
       </div>
       <div class="stat-card card">
         <div class="stat-label">Total P&amp;L</div>
         <span class="stat-value" data-counter data-target="2340.18" data-decimals="2" data-prefix="+$">+$0.00</span>
         <span class="delta is-up"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l5 7H1z"/></svg>+4.68% overall</span>
+        <svg class="stat-card__spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,24 15,20 30,22 45,14 60,16 75,8 100,4" fill="none" stroke="var(--green)" stroke-width="2"/></svg>
       </div>
     </div>
 
@@ -98,10 +112,10 @@
           </div>
           <svg viewBox="0 0 600 220" preserveAspectRatio="none" aria-label="Equity curve over the last 30 days">
             <line x1="0" y1="176" x2="600" y2="176" stroke="var(--border-hairline)" stroke-width="1.5" stroke-dasharray="4 5"/>
-            <polyline id="equityLine" points="0,190 40,182 80,188 120,165 160,172 200,150 240,158 280,132 320,140 360,110 400,118 440,95 480,102 520,78 560,86 600,60" fill="none" stroke="#351C3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline id="equityLine" points="0,190 40,182 80,188 120,165 160,172 200,150 240,158 280,132 320,140 360,110 400,118 440,95 480,102 520,78 560,86 600,60" fill="none" stroke="#141924" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <div class="chart-legend">
-            <span><span class="dot" style="background:var(--plum-deep)"></span>Equity</span>
+            <span><span class="dot" style="background:var(--ink)"></span>Equity</span>
             <span><span class="dot" style="background:var(--border-hairline)"></span>Starting balance ($50,000)</span>
           </div>
         </div>
@@ -180,7 +194,7 @@
           </div>
           <div class="progress-item">
             <div class="progress-top"><span class="label">Trading days</span><span class="val">9 / 4 min</span></div>
-            <div class="meter"><div class="meter__fill meter__fill--plum" data-width="100"></div></div>
+            <div class="meter"><div class="meter__fill meter__fill--ink" data-width="100"></div></div>
           </div>
           <div class="progress-item">
             <div class="progress-top"><span class="label">Daily loss used</span><span class="val">0.40% / 5.00%</span></div>
@@ -211,6 +225,6 @@
   </div>
 </main>
 
-<script src="js/dashboard.js"></script>
+<script src="js/dashboard.js?v=3"></script>
 </body>
 </html>
