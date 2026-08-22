@@ -8,7 +8,7 @@ A visual identity and website concept for a fictional proprietary trading firm, 
 
 | Page | Description |
 |---|---|
-| [`index.html`](index.html) | Landing page — hero, Why Morrow, challenge/account tiers, how it works, trading conditions, dashboard preview, testimonials, FAQ, about, final CTA, footer |
+| [`index.html`](index.html) | Landing page — hero, trust stats, Why Morrow, challenge/account tiers (discount pricing), how it works, trading conditions, comparison table, dashboard preview, testimonials, FAQ, about, final CTA, footer |
 | [`dashboard.html`](dashboard.html) | Simulated trader dashboard — balance, equity, P&L, drawdown, challenge progress, risk metrics, open positions, recent trades |
 
 ## Running it locally
@@ -23,23 +23,24 @@ Then open `http://localhost:8080/index.html`. (Serving over `http://` rather tha
 
 ## Brand
 
-**Palette** — cool, dark, institutional: ice-paper + charcoal navy as the primary identity, a muted steel-blue used sparingly as an accent:
+**Palette** — dark-theme, high-energy prop-firm style: near-black backgrounds throughout with a bright neon-green accent for CTAs, ratings, and highlights:
 
 | Token | Hex | Use |
 |---|---|---|
-| Paper | `#EDF0F4` | Page background |
-| Surface | `#FBFCFE` | Card surfaces |
-| Ink | `#141924` | Primary text, dark sections, buttons |
-| Ink Muted | `#57647A` | Secondary accents |
-| Accent | `#5C86A8` | Accent — tags, highlights, the logo's second stroke |
-| Dark Text | `#171A21` | Body copy |
-| Muted Text | `#6B7280` | Secondary copy |
-| Profit Green | `#3F7D5A` | Positive P&L |
-| Loss Red | `#B94A48` | Negative P&L |
+| Paper | `#0A0D12` | Page background |
+| Surface | `#12161D` | Card surfaces |
+| Surface 2 | `#1A1F29` | Elevated panels (header, footer, banded sections) |
+| Ink | `#F5F7FA` | Primary text (near-white) |
+| Ink Muted | `#A6AFC0` | Secondary text on dark |
+| Accent | `#39FF6A` | Primary CTA, links, highlights, logo's second stroke |
+| Accent Deep | `#22C55E` | Button hover state |
+| Muted Text | `#8A93A6` | Body copy on dark |
+| Profit Green | `#39FF6A` | Positive P&L (shares the brand accent) |
+| Loss Red | `#FF5C5C` | Negative P&L |
 
-**Type** — [Fraunces](https://fonts.google.com/specimen/Fraunces) (editorial serif) for headlines, [Archivo](https://fonts.google.com/specimen/Archivo) (neo-grotesk) for the wordmark, UI, and body copy, and [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) for every numeric/data value — stat figures, table cells, spec rows, chart labels — for a denser, data-forward "trading terminal" feel.
+**Type** — [Archivo](https://fonts.google.com/specimen/Archivo) (neo-grotesk, up to Black 900) for headlines, UI, and body copy, and [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) for every numeric/data value — stat figures, table cells, spec rows, chart labels — for a data-forward "trading terminal" feel.
 
-**Layout** — deliberately dense: tight spacing scale, sharp corners (no pill shapes), compact headline sizes, sparklines on dashboard stat cards, and a monospace data layer throughout rather than an airy editorial rhythm.
+**Layout** — bold and energetic: full-bleed dark sections, glowing neon-green CTA buttons, a lightning-bolt icon on primary actions, discount-style pricing (crossed-out price + sale price + promo code) on challenge cards, a trust-stats strip, testimonial cards with avatar initials + star ratings + simulated payout badges, and a "Morrow vs. Traditional Firms" comparison table.
 
 **Logomark** — an abstract ascending zigzag (`assets/logomark.svg`): two upward strokes rising into a third, accent-colored segment that breaks past the previous peak. Reads as a forward-leaning "M" and a rising path at once — deliberately avoiding dollar signs, candlesticks, arrows, and other trading-cliché iconography. Provided as a symbol-only mark, wordmark-only, and combined lockups for both light and dark backgrounds (see `assets/`).
 

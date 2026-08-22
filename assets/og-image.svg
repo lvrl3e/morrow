@@ -9,8 +9,8 @@
   </g>
   <g transform="translate(100,120)">
     <path d="M0,220 L90,70 L150,158" fill="none" stroke="#EDF0F4" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M150,158 L232,52" fill="none" stroke="#5C86A8" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M150,158 L232,52" fill="none" stroke="#39FF6A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="100" y="470" font-family="Georgia, serif" font-weight="500" font-size="88" fill="#EDF0F4">MORROW</text>
-  <text x="102" y="520" font-family="Helvetica Neue, Arial, sans-serif" font-weight="500" font-size="30" fill="#5C86A8">Trade Beyond Today.</text>
+  <text x="102" y="520" font-family="Helvetica Neue, Arial, sans-serif" font-weight="500" font-size="30" fill="#39FF6A">Trade Beyond Today.</text>
 </svg>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Morrow — Trade Beyond Today.</title>
 <meta name="description" content="Morrow is a simulated proprietary trading platform concept: structured evaluation challenges, transparent risk rules, and a professional trading dashboard. A design &amp; engineering portfolio project — not a real financial service.">
-<meta name="theme-color" content="#141924">
+<meta name="theme-color" content="#0A0D12">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="./index.html">
 
@@ -24,12 +24,12 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/tokens.css?v=3">
-<link rel="stylesheet" href="css/base.css?v=3">
-<link rel="stylesheet" href="css/components.css?v=3">
-<link rel="stylesheet" href="css/landing.css?v=3">
+<link rel="stylesheet" href="css/tokens.css?v=4">
+<link rel="stylesheet" href="css/base.css?v=4">
+<link rel="stylesheet" href="css/components.css?v=4">
+<link rel="stylesheet" href="css/landing.css?v=4">
 </head>
 <body>
 <noscript><style>.load-screen{display:none!important}</style></noscript>
@@ -69,7 +69,7 @@
 
     <div class="nav-actions">
       <a href="dashboard.html" class="btn-ghost">Login</a>
-      <a href="#challenges" class="btn btn-primary btn-sm">Start Challenge</a>
+      <a href="#challenges" class="btn btn-primary btn-sm"><svg class="icon-bolt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>Start Challenge</a>
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
@@ -98,7 +98,7 @@
         <h1>Trade Beyond<br>Today.</h1>
         <p class="lede">Morrow gives disciplined traders access to structured, simulated funded-account challenges and professional-grade trading infrastructure — built for those trading for what comes next, not just today's close.</p>
         <div class="hero-actions">
-          <a href="#challenges" class="btn btn-primary">Start Your Challenge</a>
+          <a href="#challenges" class="btn btn-primary"><svg class="icon-bolt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>Start Your Challenge</a>
           <a href="#challenges" class="btn btn-secondary">Explore Accounts</a>
         </div>
         <div class="hero-stats">
@@ -125,7 +125,7 @@
           <polyline class="path-line path-accent" points="272,172 312,96 356,64" />
           <circle class="path-dot" cx="152" cy="196" r="4.5" style="animation-delay:1.4s"/>
           <circle class="path-dot" cx="232" cy="148" r="4.5" style="animation-delay:1.9s"/>
-          <circle class="path-dot" cx="356" cy="64" r="5.5" style="animation-delay:2.6s" fill="#5C86A8"/>
+          <circle class="path-dot" cx="356" cy="64" r="5.5" style="animation-delay:2.6s" fill="#39FF6A"/>
           <circle class="path-ping" cx="356" cy="64" r="5.5"/>
         </svg>
        </div>
@@ -140,6 +140,32 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============================= TRUST STATS ============================= -->
+  <section class="trust-stats">
+    <div class="container">
+      <div class="trust-stats__grid reveal">
+        <div class="trust-stat">
+          <div class="trust-stat__stars" aria-hidden="true">★★★★★</div>
+          <span class="trust-stat__value">4.8<span class="trust-stat__of5">/5</span></span>
+          <div class="trust-stat__label">Avg. simulated trader rating</div>
+        </div>
+        <div class="trust-stat">
+          <span class="trust-stat__value" data-counter data-target="2" data-prefix="$" data-suffix="M+">$0M+</span>
+          <div class="trust-stat__label">Simulated payouts issued</div>
+        </div>
+        <div class="trust-stat">
+          <span class="trust-stat__value" data-counter data-target="12" data-suffix="K+">0K+</span>
+          <div class="trust-stat__label">Simulated traders onboarded</div>
+        </div>
+        <div class="trust-stat">
+          <span class="trust-stat__value" data-counter data-target="90" data-suffix="+">0+</span>
+          <div class="trust-stat__label">Tradable markets</div>
+        </div>
+      </div>
+      <p class="trust-stats__note">All figures are illustrative and simulated for this demo — Morrow does not process real payouts.</p>
     </div>
   </section>
 
@@ -197,6 +223,11 @@
         <p>Every account tier follows the same transparent ruleset. Pick the size that matches your strategy and risk appetite.</p>
       </div>
 
+      <div class="promo-banner reveal">
+        <svg class="icon-bolt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+        <span><strong>40% OFF</strong> all simulated evaluation fees — code <span class="promo-code">MORROW40</span> (demo only, no payment processed)</span>
+      </div>
+
       <div class="challenge-grid">
         <article class="challenge-card card reveal">
           <div class="challenge-card__top"><span class="challenge-card__size">$25K</span></div>
@@ -208,7 +239,11 @@
             <div class="spec-row"><span>Min trading days</span><span>4</span></div>
             <div class="spec-row"><span>Profit split</span><span>Up to 80%</span></div>
           </div>
-          <div class="challenge-card__price">One-time evaluation fee<strong>$149</strong></div>
+          <div class="challenge-card__price">
+            <span class="tag price-off">40% off</span>
+            One-time evaluation fee
+            <div class="price-row"><s class="price-was">$249</s><strong class="price-now">$149</strong></div>
+          </div>
           <a href="dashboard.html" class="btn btn-secondary btn-block">Select $25K</a>
         </article>
 
@@ -222,7 +257,11 @@
             <div class="spec-row"><span>Min trading days</span><span>4</span></div>
             <div class="spec-row"><span>Profit split</span><span>Up to 85%</span></div>
           </div>
-          <div class="challenge-card__price">One-time evaluation fee<strong>$249</strong></div>
+          <div class="challenge-card__price">
+            <span class="tag price-off">40% off</span>
+            One-time evaluation fee
+            <div class="price-row"><s class="price-was">$419</s><strong class="price-now">$249</strong></div>
+          </div>
           <a href="dashboard.html" class="btn btn-secondary btn-block">Select $50K</a>
         </article>
 
@@ -236,7 +275,11 @@
             <div class="spec-row"><span>Min trading days</span><span>4</span></div>
             <div class="spec-row"><span>Profit split</span><span>Up to 90%</span></div>
           </div>
-          <div class="challenge-card__price">One-time evaluation fee<strong>$399</strong></div>
+          <div class="challenge-card__price">
+            <span class="tag price-off">40% off</span>
+            One-time evaluation fee
+            <div class="price-row"><s class="price-was">$665</s><strong class="price-now">$399</strong></div>
+          </div>
           <a href="dashboard.html" class="btn btn-primary btn-block">Select $100K</a>
         </article>
 
@@ -250,7 +293,11 @@
             <div class="spec-row"><span>Min trading days</span><span>4</span></div>
             <div class="spec-row"><span>Profit split</span><span>Up to 90%</span></div>
           </div>
-          <div class="challenge-card__price">One-time evaluation fee<strong>$699</strong></div>
+          <div class="challenge-card__price">
+            <span class="tag price-off">40% off</span>
+            One-time evaluation fee
+            <div class="price-row"><s class="price-was">$1,165</s><strong class="price-now">$699</strong></div>
+          </div>
           <a href="dashboard.html" class="btn btn-secondary btn-block">Select $200K</a>
         </article>
       </div>
@@ -346,6 +393,55 @@
     </div>
   </section>
 
+  <!-- ============================= COMPARISON ============================= -->
+  <section class="comparison" id="comparison">
+    <div class="container">
+      <div class="section-head centered reveal">
+        <span class="eyebrow">Why Morrow</span>
+        <h2>How Morrow compares.</h2>
+        <p>An illustrative side-by-side against common terms seen across the prop-firm industry.</p>
+      </div>
+      <div class="comparison-table reveal">
+        <div class="comparison-row comparison-row--head">
+          <div class="comparison-cell comparison-cell--feature"></div>
+          <div class="comparison-cell">Traditional firms</div>
+          <div class="comparison-cell comparison-cell--morrow">Morrow</div>
+        </div>
+        <div class="comparison-row">
+          <div class="comparison-cell comparison-cell--feature">Profit split</div>
+          <div class="comparison-cell">Up to 80%</div>
+          <div class="comparison-cell comparison-cell--morrow"><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Up to 90%</div>
+        </div>
+        <div class="comparison-row">
+          <div class="comparison-cell comparison-cell--feature">Payout cycle</div>
+          <div class="comparison-cell">30+ days</div>
+          <div class="comparison-cell comparison-cell--morrow"><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Every 14 days</div>
+        </div>
+        <div class="comparison-row">
+          <div class="comparison-cell comparison-cell--feature">Rule transparency</div>
+          <div class="comparison-cell">Varies by firm</div>
+          <div class="comparison-cell comparison-cell--morrow"><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Fully published upfront</div>
+        </div>
+        <div class="comparison-row">
+          <div class="comparison-cell comparison-cell--feature">Hidden fees</div>
+          <div class="comparison-cell">Common</div>
+          <div class="comparison-cell comparison-cell--morrow"><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>None</div>
+        </div>
+        <div class="comparison-row">
+          <div class="comparison-cell comparison-cell--feature">Reset option</div>
+          <div class="comparison-cell">Rarely offered</div>
+          <div class="comparison-cell comparison-cell--morrow"><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Yes, reduced fee</div>
+        </div>
+        <div class="comparison-row">
+          <div class="comparison-cell comparison-cell--feature">Risk review</div>
+          <div class="comparison-cell">Automated only</div>
+          <div class="comparison-cell comparison-cell--morrow"><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Human-reviewed desk</div>
+        </div>
+      </div>
+      <p class="comparison-note">Illustrative comparison based on common industry patterns — not a claim about any specific real company. Morrow figures are simulated.</p>
+    </div>
+  </section>
+
   <!-- ============================= DASHBOARD PREVIEW ============================= -->
   <section class="preview" id="dashboard-preview">
     <div class="container">
@@ -367,7 +463,7 @@
               <span class="tag tag--muted">90 days</span>
             </div>
             <svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
-              <polyline points="0,150 40,140 80,145 120,110 160,120 200,80 240,95 280,55 320,64 360,30 400,38" fill="none" stroke="#141924" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="0,150 40,140 80,145 120,110 160,120 200,80 240,95 280,55 320,64 360,30 400,38" fill="none" stroke="#F5F7FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             <div class="preview-mini-stats">
               <div><span class="stat-value">$52,340</span><div class="stat-label">Balance</div></div>
@@ -404,16 +500,37 @@
       </div>
       <div class="testimonial-grid">
         <figure class="testimonial-card card reveal">
+          <div class="testimonial-card__stars" aria-hidden="true">★★★★★</div>
           <blockquote>"Morrow's rules are the clearest I've seen. I always know exactly where I stand."</blockquote>
-          <cite><strong>R. Okafor</strong>Simulated funded trader</cite>
+          <div class="testimonial-card__footer">
+            <div class="testimonial-card__person">
+              <span class="testimonial-avatar">RO</span>
+              <cite><strong>R. Okafor</strong>Simulated funded trader</cite>
+            </div>
+            <span class="payout-chip">+$3,200<small>simulated payout</small></span>
+          </div>
         </figure>
         <figure class="testimonial-card card reveal">
+          <div class="testimonial-card__stars" aria-hidden="true">★★★★★</div>
           <blockquote>"The dashboard alone is worth it — I finally understand my own risk."</blockquote>
-          <cite><strong>L. Bergström</strong>Evaluation, Phase 2</cite>
+          <div class="testimonial-card__footer">
+            <div class="testimonial-card__person">
+              <span class="testimonial-avatar">LB</span>
+              <cite><strong>L. Bergström</strong>Evaluation, Phase 2</cite>
+            </div>
+            <span class="payout-chip">+$1,850<small>simulated payout</small></span>
+          </div>
         </figure>
         <figure class="testimonial-card card reveal">
+          <div class="testimonial-card__stars" aria-hidden="true">★★★★★</div>
           <blockquote>"It feels like infrastructure built by people who've actually traded, not a marketing team."</blockquote>
-          <cite><strong>J. Alvares</strong>Simulated funded trader</cite>
+          <div class="testimonial-card__footer">
+            <div class="testimonial-card__person">
+              <span class="testimonial-avatar">JA</span>
+              <cite><strong>J. Alvares</strong>Simulated funded trader</cite>
+            </div>
+            <span class="payout-chip">+$4,600<small>simulated payout</small></span>
+          </div>
         </figure>
       </div>
     </div>
@@ -475,7 +592,7 @@
       <h2>Trade Beyond Today.</h2>
       <p>Start a simulated challenge and see what disciplined, transparent capital access looks like.</p>
       <div class="final-cta__actions">
-        <a href="#challenges" class="btn btn-primary">Start Your Challenge</a>
+        <a href="#challenges" class="btn btn-primary"><svg class="icon-bolt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>Start Your Challenge</a>
         <a href="dashboard.html" class="btn btn-secondary">View Dashboard Demo</a>
       </div>
     </div>
@@ -538,6 +655,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=3"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>

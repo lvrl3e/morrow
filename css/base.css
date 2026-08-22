@@ -83,8 +83,8 @@ table {
   left: -9999px;
   top: 0;
   z-index: 200;
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--accent);
+  color: var(--paper);
   padding: var(--space-3) var(--space-5);
   border-radius: var(--radius-sm);
   font-weight: 600;

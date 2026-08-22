@@ -3,7 +3,7 @@
   <rect width="340" height="80" fill="#141924"/>
   <g transform="translate(4,10)">
     <path d="M10.8,46.8 L22.8,18 L32.4,33.6" fill="none" stroke="#EDF0F4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M32.4,33.6 L49.2,12" fill="none" stroke="#5C86A8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32.4,33.6 L49.2,12" fill="none" stroke="#39FF6A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="76" y="52" font-family="Archivo, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="34" letter-spacing="0.5" fill="#EDF0F4">MORROW</text>
 </svg>

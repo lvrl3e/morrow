@@ -6,17 +6,17 @@
 <title>Dashboard — Morrow</title>
 <meta name="description" content="Morrow simulated trader dashboard: account balance, equity, P&amp;L, drawdown, challenge progress, positions and recent trades. Demo data only.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#141924">
+<meta name="theme-color" content="#0A0D12">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/tokens.css?v=3">
-<link rel="stylesheet" href="css/base.css?v=3">
-<link rel="stylesheet" href="css/components.css?v=3">
-<link rel="stylesheet" href="css/dashboard.css?v=3">
+<link rel="stylesheet" href="css/tokens.css?v=4">
+<link rel="stylesheet" href="css/base.css?v=4">
+<link rel="stylesheet" href="css/components.css?v=4">
+<link rel="stylesheet" href="css/dashboard.css?v=4">
 </head>
 <body class="dash-body">
 <noscript><style>.load-screen{display:none!important}</style></noscript>
@@ -47,7 +47,7 @@
     </div>
 
     <div class="dash-header-actions">
-      <a href="index.html" class="btn-ghost" style="color:var(--surface)">Back to site</a>
+      <a href="index.html" class="btn-ghost" style="color:var(--ink)">Back to site</a>
       <div class="dash-avatar" title="Trimi E.">T</div>
     </div>
   </div>
@@ -112,7 +112,7 @@
           </div>
           <svg viewBox="0 0 600 220" preserveAspectRatio="none" aria-label="Equity curve over the last 30 days">
             <line x1="0" y1="176" x2="600" y2="176" stroke="var(--border-hairline)" stroke-width="1.5" stroke-dasharray="4 5"/>
-            <polyline id="equityLine" points="0,190 40,182 80,188 120,165 160,172 200,150 240,158 280,132 320,140 360,110 400,118 440,95 480,102 520,78 560,86 600,60" fill="none" stroke="#141924" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline id="equityLine" points="0,190 40,182 80,188 120,165 160,172 200,150 240,158 280,132 320,140 360,110 400,118 440,95 480,102 520,78 560,86 600,60" fill="none" stroke="#F5F7FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <div class="chart-legend">
             <span><span class="dot" style="background:var(--ink)"></span>Equity</span>
@@ -225,6 +225,6 @@
   </div>
 </main>
 
-<script src="js/dashboard.js?v=3"></script>
+<script src="js/dashboard.js?v=4"></script>
 </body>
 </html>

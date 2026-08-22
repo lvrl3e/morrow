@@ -82,11 +82,12 @@
     var target = parseFloat(el.getAttribute('data-target'), 10);
     var prefix = el.getAttribute('data-prefix') || '';
     var suffix = el.getAttribute('data-suffix') || '';
+    var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
     var duration = 1400;
     var start = null;
 
     if (prefersReducedMotion) {
-      el.textContent = prefix + target + suffix;
+      el.textContent = prefix + target.toFixed(decimals) + suffix;
       return;
     }
 
@@ -94,8 +95,8 @@
       if (start === null) start = timestamp;
       var progress = Math.min((timestamp - start) / duration, 1);
       var eased = 1 - Math.pow(1 - progress, 3);
-      var value = Math.round(eased * target);
-      el.textContent = prefix + value + suffix;
+      var value = eased * target;
+      el.textContent = prefix + value.toFixed(decimals) + suffix;
       if (progress < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);

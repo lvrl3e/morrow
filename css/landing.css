@@ -25,8 +25,8 @@
 
 /* --- Demo banner ----------------------------------------------------------- */
 .demo-banner {
-  background: var(--ink);
-  color: rgba(237, 240, 244, 0.88);
+  background: var(--surface-2);
+  color: rgba(245, 247, 250, 0.88);
   font-size: 0.8rem;
   text-align: center;
   padding: 9px var(--space-5);
@@ -116,7 +116,8 @@
   position: relative;
   aspect-ratio: 4 / 3.4;
   border-radius: var(--radius-lg);
-  background: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--border-hairline);
   overflow: hidden;
   box-shadow: var(--shadow-lift);
 }
@@ -131,8 +132,8 @@
   position: absolute;
   inset: -40px;
   background-image:
-    linear-gradient(rgba(237, 240, 244, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(237, 240, 244, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(245, 247, 250, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 247, 250, 0.06) 1px, transparent 1px);
   background-size: 40px 40px;
   animation: grid-drift 16s linear infinite;
 }
@@ -171,7 +172,7 @@
 
 .hero-visual .path-line {
   fill: none;
-  stroke: var(--surface);
+  stroke: var(--ink);
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -185,7 +186,7 @@
 }
 
 .hero-visual .path-dot {
-  fill: var(--surface);
+  fill: var(--ink);
   opacity: 0;
   animation: dot-in 0.5s ease-out forwards;
 }
@@ -206,14 +207,14 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  color: var(--surface);
+  color: var(--ink);
 }
 
 .hero-visual__caption .label {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(237, 240, 244, 0.55);
+  color: rgba(245, 247, 250, 0.55);
 }
 
 .hero-visual__caption .value {
@@ -229,6 +230,61 @@
   .hero-visual .path-ping { animation: none; opacity: 0; }
   .hero-visual__inner { animation: none; }
   .hero-visual__grid { animation: none; }
+}
+
+/* --- Trust stats ------------------------------------------------------------ */
+.trust-stats {
+  padding-block: var(--space-7);
+  background: var(--surface);
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.trust-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+  text-align: center;
+}
+
+@media (min-width: 760px) {
+  .trust-stats__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.trust-stat__stars {
+  color: #ffc94d;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  margin-bottom: var(--space-2);
+}
+
+.trust-stat__value {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.9rem;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.trust-stat__of5 {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.trust-stat__label {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.trust-stats__note {
+  margin-top: var(--space-5);
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  opacity: 0.8;
 }
 
 /* --- Why Morrow ------------------------------------------------------------ */
@@ -258,7 +314,7 @@
   width: 46px;
   height: 46px;
   border-radius: var(--radius-md);
-  background: rgba(20, 25, 36, 0.06);
+  background: rgba(255, 255, 255, 0.06);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -364,12 +420,63 @@
   margin-bottom: var(--space-4);
 }
 
-.challenge-card__price strong {
+.challenge-card__price .price-off {
+  margin-bottom: var(--space-3);
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-top: 2px;
+}
+
+.price-was {
   font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 1.15rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.price-now {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--accent);
+}
+
+/* --- Promo banner ------------------------------------------------------------ */
+.promo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  text-align: center;
+  background: var(--accent-dim);
+  border: 1px solid rgba(57, 255, 106, 0.3);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-6);
   color: var(--ink);
-  display: block;
+  font-size: 0.92rem;
+}
+
+.promo-banner .icon-bolt {
+  color: var(--accent);
+}
+
+.promo-banner strong {
+  color: var(--accent);
+}
+
+.promo-code {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.03em;
 }
 
 /* --- How it works ------------------------------------------------------------ */
@@ -424,12 +531,12 @@
 /* --- Trading conditions ------------------------------------------------------- */
 .conditions {
   padding-block: var(--space-9);
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--surface-2);
+  color: var(--ink);
 }
 
-.conditions .section-head h2 { color: var(--surface); }
-.conditions .section-head p { color: rgba(237, 240, 244, 0.66); }
+.conditions .section-head h2 { color: var(--ink); }
+.conditions .section-head p { color: rgba(245, 247, 250, 0.66); }
 .conditions .eyebrow { color: var(--accent); }
 
 .conditions-grid {
@@ -459,7 +566,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(237, 240, 244, 0.5);
+  color: rgba(245, 247, 250, 0.5);
   margin-bottom: var(--space-3);
 }
 
@@ -472,7 +579,75 @@
 .condition-cell .sub {
   margin-top: var(--space-2);
   font-size: 0.85rem;
-  color: rgba(237, 240, 244, 0.55);
+  color: rgba(245, 247, 250, 0.55);
+}
+
+/* --- Comparison table ------------------------------------------------------------ */
+.comparison {
+  padding-block: var(--space-9);
+}
+
+.comparison-table {
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.comparison-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.comparison-row:first-child {
+  border-top: none;
+}
+
+.comparison-cell {
+  padding: var(--space-4) var(--space-5);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.comparison-cell--feature {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--surface);
+}
+
+.comparison-cell--morrow {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--accent-dim);
+}
+
+.comparison-row--head .comparison-cell {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+.comparison-row--head .comparison-cell--morrow {
+  color: var(--accent);
+}
+
+.icon-check {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.comparison-note {
+  margin-top: var(--space-5);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  opacity: 0.8;
+  text-align: center;
 }
 
 /* --- Dashboard preview ---------------------------------------------------------- */
@@ -571,27 +746,86 @@
 .testimonial-card {
   padding: var(--space-6);
   background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+}
+
+.testimonial-card__stars {
+  color: #ffc94d;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  margin-bottom: var(--space-4);
 }
 
 .testimonial-card blockquote {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-weight: 500;
+  font-size: 1.1rem;
   color: var(--ink);
   line-height: 1.4;
+  flex-grow: 1;
+}
+
+.testimonial-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.testimonial-card__person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.testimonial-avatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.8rem;
 }
 
 .testimonial-card cite {
-  display: block;
-  margin-top: var(--space-5);
   font-style: normal;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
 }
 
 .testimonial-card cite strong {
   color: var(--text-dark);
   display: block;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
+}
+
+.payout-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--green);
+  line-height: 1.3;
+}
+
+.payout-chip small {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
 }
 
 /* --- FAQ ------------------------------------------------------------------------------ */
@@ -624,8 +858,8 @@
 /* --- Final CTA ------------------------------------------------------------------------------ */
 .final-cta {
   padding-block: var(--space-9);
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--surface-2);
+  color: var(--ink);
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -646,7 +880,7 @@
 .final-cta p {
   margin: var(--space-3) auto var(--space-6);
   max-width: 48ch;
-  color: rgba(237, 240, 244, 0.68);
+  color: rgba(245, 247, 250, 0.68);
 }
 
 .final-cta__actions {
@@ -660,7 +894,7 @@
   position: absolute;
   inset: -2px;
   opacity: 0.5;
-  background-image: repeating-linear-gradient(120deg, rgba(237, 240, 244, 0.05) 0 2px, transparent 2px 64px);
+  background-image: repeating-linear-gradient(120deg, rgba(245, 247, 250, 0.05) 0 2px, transparent 2px 64px);
   animation: pattern-drift 16s linear infinite;
   pointer-events: none;
 }
